@@ -42,9 +42,8 @@ def:
         an upstream release tag. The C functions below wrap core functions that only exist on the
         fork, so the pin is what makes them link; it is bumped together with the header changes
         each time the core gains a new entry point.
-        The current pin is `ea318ee0`, the core that Layr-Labs/mlx-swift builds for the cluster
-        stack. It contains main's previous pin `ff4bb35b` and the sealed reduce-scatter and
-        all-gather (`360d11b9`) that `distributed_sealed.cpp` calls.
+        The private v0.33.0 port, merged with the mlx #77 security carrier, keeps the sealed
+        reduce-scatter and all-gather (`360d11b9`) that `distributed_sealed.cpp` calls.
         The current pin also preserves 512- and 1024-thread custom Metal launch geometry
         while retrying an insufficient pipeline with its explicit compiler capacity,
         orders the fast-synch GPU wait after every pending pass on its queue (a CPU-stream
@@ -57,6 +56,7 @@ def:
         page-backed footprint change is reverted, as on the single-Mac stack.
       globs:
         - "CMakeLists.txt"
+        - "mlx/c/ops.cpp"
     - title: "Memory: allocator observability and footprint policy"
       description: |
         The Swift admission code decides whether a request fits by asking the allocator, and the
