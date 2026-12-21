@@ -36,7 +36,7 @@ else()
   FetchContent_Declare(
     mlx
     GIT_REPOSITORY "https://github.com/Layr-Labs/mlx.git"
-    GIT_TAG ea318ee053926640c9d19ce10e0ba04f70955f1d)
+    GIT_TAG e7bb550d08662d89f123ecaef0fda65132f8a308)
   FetchContent_MakeAvailable(mlx)
 endif()
 

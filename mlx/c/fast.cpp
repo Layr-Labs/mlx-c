@@ -294,6 +294,8 @@ extern "C" int mlx_fast_gated_delta_update(
                  : std::nullopt),
             (mask.ctx ? std::make_optional(mlx_array_get_(mask))
                       : std::nullopt),
+            /* state_at */ std::nullopt,
+            /* intermediate_states */ false,
             mlx_stream_get_(s)));
   } catch (std::exception& e) {
     mlx_error(e.what());
@@ -582,16 +584,16 @@ extern "C" mlx_fast_metal_kernel mlx_fast_metal_kernel_new_with_options(
     const mlx_vector_string mutable_input_names,
     mlx_fast_metal_kernel_math_mode math_mode) {
   try {
-    mlx::core::CompileOptions options;
+    mlx::core::fast::CompileOptions options;
     switch (math_mode) {
       case MLX_FAST_METAL_MATH_SAFE:
-        options.math_mode = mlx::core::MathMode::Safe;
+        options.math_mode = mlx::core::fast::MathMode::Safe;
         break;
       case MLX_FAST_METAL_MATH_RELAXED:
-        options.math_mode = mlx::core::MathMode::Relaxed;
+        options.math_mode = mlx::core::fast::MathMode::Relaxed;
         break;
       case MLX_FAST_METAL_MATH_FAST:
-        options.math_mode = mlx::core::MathMode::Fast;
+        options.math_mode = mlx::core::fast::MathMode::Fast;
         break;
       default:
         throw std::invalid_argument("Unknown custom Metal kernel math mode.");
@@ -808,6 +810,7 @@ extern "C" int mlx_fast_scaled_dot_product_attention(
             mlx_array_get_(keys),
             mlx_array_get_(values),
             scale,
+            /* window_size */ -1,
             std::string(mask_mode),
             (mask_arr.ctx ? std::make_optional(mlx_array_get_(mask_arr))
                           : std::nullopt),
